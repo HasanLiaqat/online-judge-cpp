@@ -1,0 +1,20 @@
+# Build artifacts
+*.o
+*.obj
+OnlineJudge
+OnlineJudge.exe
+
+# Editor/IDE
+.vscode/
+.idea/
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Runtime-generated files (if these get created when the server runs)
+state.json
+command.txt
+
+# Logs
+*.log
