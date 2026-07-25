@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Judge — FAST-NUCES</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- SCREEN: LOGIN -->
+<div id="screen-login" class="screen active">
+    <div class="auth-page">
+        <div class="auth-brand">
+            <div class="brand-icon">⚡</div>
+            <h1>Online Judge Code System</h1>
+            <p>Muhammad Ahmed Waseem</p>
+            <p>Hassan Liaqat</p>
+            <p>Ezaan Athar</p>
+        </div>
+        <div class="auth-card">
+            <h2>Sign In</h2>
+            <p class="auth-subtitle">Welcome back. Enter your credentials to continue.</p>
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="login-username" placeholder="Enter your username" autocomplete="off">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="login-password" placeholder="Enter your password">
+            </div>
+            <button class="btn-primary full-width" onclick="doLogin()">Sign In</button>
+            <div id="login-message" class="message"></div>
+            <div class="auth-links">
+                <span>New here?</span>
+                <a onclick="showScreen('register')">Create an account</a>
+                <span>&nbsp;·&nbsp;</span>
+                <a onclick="showScreen('verify')">Verify account</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SCREEN: REGISTER -->
+<div id="screen-register" class="screen">
+    <div class="auth-page">
+        <div class="auth-brand">
+            <div class="brand-icon">⚡</div>
+            <h1>Online Judge Code System</h1>
+            <p>FAST-NUCES Islamabad</p>
+        </div>
+        <div class="auth-card">
+            <h2>Create Account</h2>
+            <p class="auth-subtitle">Join the platform and start competing.</p>
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="reg-username" placeholder="Choose a username" autocomplete="off">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="reg-password" placeholder="Choose a password">
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="reg-email" placeholder="Enter your email">
+            </div>
+            <div class="form-group">
+                <label>Role</label>
+                <select id="reg-role">
+                    <option value="Contestant">Contestant</option>
+                    <option value="Admin">Admin</option>
+                </select>
+            </div>
+            <button class="btn-primary full-width" onclick="doRegister()">Register</button>
+            <div id="register-message" class="message"></div>
+            <div class="auth-links">
+                <span>Already have an account?</span>
+                <a onclick="showScreen('login')">Sign in</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SCREEN: VERIFY -->
+<div id="screen-verify" class="screen">
+    <div class="auth-page">
+        <div class="auth-brand">
+            <div class="brand-icon">⚡</div>
+            <h1>Online Judge Code System</h1>
+            <p>FAST-NUCES Islamabad</p>
+        </div>
+        <div class="auth-card">
+            <h2>Verify Account</h2>
+            <div class="info-box">Check the C++ terminal — your 6-digit token was printed there after registration.</div>
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="verify-username" placeholder="Enter your username" autocomplete="off">
+            </div>
+            <div class="form-group">
+                <label>Verification Token</label>
+                <input type="text" id="verify-token" placeholder="Enter 6-digit token" maxlength="6">
+            </div>
+            <button class="btn-primary full-width" onclick="doVerify()">Verify Account</button>
+            <div id="verify-message" class="message"></div>
+            <div class="auth-links">
+                <a onclick="showScreen('login')">Back to login</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SCREEN: DASHBOARD -->
+<div id="screen-dashboard" class="screen">
+    <nav class="navbar">
+        <div class="nav-left">
+            <span class="nav-logo">⚡ Online Judge Code System</span>
+        </div>
+        <div class="nav-right">
+            <span id="nav-username" class="nav-name"></span>
+            <span id="nav-role-badge" class="role-badge"></span>
+            <div class="score-pill">
+                <span class="score-lbl">Score</span>
+                <span id="nav-score" class="score-num">0</span>
+            </div>
+            <button class="btn-danger-sm" onclick="doLogout()">Logout</button>
+        </div>
+    </nav>
+    <div class="page-content">
+        <div class="welcome-banner">
+            <div>
+                <h2 class="welcome-title">Welcome back, <span id="dash-username"></span>!</h2>
+                <p class="welcome-sub"><span id="dash-solved">0</span> problems solved &nbsp;·&nbsp; <span id="dash-score">0</span> total points</p>
+            </div>
+        </div>
+        <div class="menu-grid">
+            <div class="menu-card" onclick="showProblems()">
+                <div class="menu-icon">📋</div>
+                <div class="menu-title">Browse Problems</div>
+                <div class="menu-desc">View all problems and submit solutions</div>
+            </div>
+            <div class="menu-card" onclick="showContests()">
+                <div class="menu-icon">🏆</div>
+                <div class="menu-title">Contests</div>
+                <div class="menu-desc">Join active contests and compete</div>
+            </div>
+            <div class="menu-card" onclick="showMySubmissions()">
+                <div class="menu-icon">📝</div>
+                <div class="menu-title">My Submissions</div>
+                <div class="menu-desc">Review your past submissions</div>
+            </div>
+            <div class="menu-card admin-only" id="admin-card" onclick="showCreateContest()">
+                <div class="menu-icon">⚙️</div>
+                <div class="menu-title">Create Contest</div>
+                <div class="menu-desc">Admin: set up a new contest</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SCREEN: PROBLEMS LIST -->
+<div id="screen-problems" class="screen">
+    <nav class="navbar">
+        <div class="nav-left">
+            <button class="btn-back" id="problems-back-btn" onclick="problemsBack()">← Back</button>
+            <span class="nav-title" id="problems-nav-title">Problem Bank</span>
+        </div>
+        <div class="nav-right">
+            <div id="contest-problems-timer" class="timer-badge" style="display:none"></div>
+            <span id="prob-nav-user" class="nav-name"></span>
+        </div>
+    </nav>
+    <div class="page-content">
+        <div class="filter-bar">
+            <button class="filter-btn active" onclick="filterProblems('All',this)">All</button>
+            <button class="filter-btn" onclick="filterProblems('Easy',this)">🟢 Easy</button>
+            <button class="filter-btn" onclick="filterProblems('Medium',this)">🟡 Medium</button>
+            <button class="filter-btn" onclick="filterProblems('Hard',this)">🔴 Hard</button>
+        </div>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th style="width:80px">#</th>
+                    <th>Title</th>
+                    <th style="width:120px">Difficulty</th>
+                    <th style="width:100px">Action</th>
+                </tr>
+            </thead>
+            <tbody id="problems-list"></tbody>
+        </table>
+    </div>
+</div>
+
+<!-- SCREEN: SOLVE PROBLEM -->
+<div id="screen-problem" class="screen">
+    <nav class="navbar">
+        <div class="nav-left">
+            <button class="btn-back" onclick="showProblems()">← Back</button>
+            <span id="problem-nav-title" class="nav-title"></span>
+            <span id="problem-difficulty-badge" class="diff-badge"></span>
+        </div>
+        <div class="nav-right">
+            <span class="meta-chip">⏱ <span id="problem-timelimit"></span>s</span>
+            <span class="meta-chip">💾 <span id="problem-memlimit"></span>MB</span>
+            <button class="btn-submit" onclick="doSubmit()">▶ Submit</button>
+        </div>
+    </nav>
+    <div class="split-layout">
+        <div class="split-left">
+            <div class="problem-statement" id="problem-description"></div>
+        </div>
+        <div class="split-right">
+            <div class="editor-bar">
+                <span class="editor-lang-tag">C++</span>
+                <span id="submit-status" class="submit-status-text"></span>
+            </div>
+            <div class="editor-wrap">
+                <div class="line-numbers" id="line-numbers">1</div>
+                <textarea
+                    id="code-editor"
+                    class="code-editor"
+                    spellcheck="false"
+                    oninput="updateLineNumbers()"
+                    onscroll="syncScroll()"
+                    placeholder="// Write your C++ solution here"></textarea>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SCREEN: VERDICT -->
+<div id="screen-verdict" class="screen">
+    <nav class="navbar">
+        <div class="nav-left">
+            <button class="btn-back" onclick="backFromVerdict()">← Problems</button>
+        </div>
+        <div class="nav-right">
+            <div class="score-pill">
+                <span class="score-lbl">Score</span>
+                <span id="verdict-nav-score" class="score-num">0</span>
+            </div>
+        </div>
+    </nav>
+    <div class="center-page">
+        <div class="verdict-card">
+            <div id="verdict-icon" class="verdict-icon"></div>
+            <div id="verdict-text" class="verdict-label"></div>
+            <div id="verdict-details" class="verdict-detail"></div>
+            <div class="verdict-btns">
+                <button class="btn-primary" onclick="backFromVerdict()">Solve Another</button>
+                <button class="btn-secondary" onclick="showMySubmissions()">My Submissions</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SCREEN: MY SUBMISSIONS -->
+<div id="screen-submissions" class="screen">
+    <nav class="navbar">
+        <div class="nav-left">
+            <button class="btn-back" onclick="showDashboard()">← Back</button>
+            <span class="nav-title">My Submissions</span>
+        </div>
+    </nav>
+    <div class="page-content">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Problem</th>
+                    <th>Verdict</th>
+                    <th>Test Cases</th>
+                </tr>
+            </thead>
+            <tbody id="submissions-list"></tbody>
+        </table>
+    </div>
+</div>
+
+<!-- SCREEN: CONTESTS -->
+<div id="screen-contests" class="screen">
+    <nav class="navbar">
+        <div class="nav-left">
+            <button class="btn-back" onclick="showDashboard()">← Back</button>
+            <span class="nav-title">Contests</span>
+        </div>
+    </nav>
+    <div class="page-content">
+        <div id="contests-grid" class="contests-grid"></div>
+    </div>
+</div>
+
+<!-- SCREEN: CREATE CONTEST -->
+<div id="screen-create-contest" class="screen">
+    <nav class="navbar">
+        <div class="nav-left">
+            <button class="btn-back" onclick="showDashboard()">← Back</button>
+            <span class="nav-title">Create Contest</span>
+        </div>
+    </nav>
+    <div class="page-content">
+        <div class="form-card">
+            <h3 class="form-card-title">New Contest</h3>
+            <div class="form-group">
+                <label>Contest Name</label>
+                <input type="text" id="contest-name" placeholder="e.g. Spring 2026 Round 1">
+            </div>
+            <div class="form-group">
+                <label>Duration (minutes)</label>
+                <input type="number" id="contest-duration" value="60" min="1">
+            </div>
+            <div class="form-group">
+                <label>Problem IDs (comma separated)</label>
+                <input type="text" id="contest-problems" placeholder="e.g. 001,002,003">
+            </div>
+            <button class="btn-primary" onclick="doCreateContest()">Create Contest</button>
+            <div id="contest-message" class="message"></div>
+        </div>
+    </div>
+</div>
+
+<!-- SCREEN: LEADERBOARD -->
+<div id="screen-leaderboard" class="screen">
+    <nav class="navbar">
+        <div class="nav-left">
+            <button class="btn-back" onclick="showContests()">← Contests</button>
+            <span class="nav-title">Leaderboard</span>
+        </div>
+        <div class="nav-right">
+            <div id="contest-timer-display" class="timer-badge"></div>
+        </div>
+    </nav>
+    <div class="page-content">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th style="width:60px">Rank</th>
+                    <th>Username</th>
+                    <th style="width:100px">Score</th>
+                    <th style="width:100px">Solved</th>
+                </tr>
+            </thead>
+            <tbody id="leaderboard-list"></tbody>
+        </table>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
